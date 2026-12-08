@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
       "/proyectos/enrolla2",
     ].map((source) => ({ source, destination: "/productos", permanent: false }));
   },
+  // Área de clientes: vive en el VPS (SQLite, vinculación de WhatsApp); aquí solo se sirve con la dirección satorus.es/clientes.
+  async rewrites() {
+    return [
+      { source: "/clientes", destination: "https://chat.satorus.es/clientes" },
+      { source: "/clientes/:path*", destination: "https://chat.satorus.es/clientes/:path*" },
+    ];
+  },
   async headers() {
     return [
       {
