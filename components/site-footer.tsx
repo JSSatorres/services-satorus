@@ -23,6 +23,7 @@ export function SiteFooter() {
       <nav aria-label="Enlaces legales">
         <Link href="/aviso-legal">Aviso legal</Link>
         <Link href="/politica-de-privacidad">Privacidad</Link>
+        <a href="/clientes">Área de clientes</a>
         <a
           href={companyWhatsappHref}
           target="_blank"

@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, Menu, X } from "lucide-react"
+import { ArrowUpRight, Menu, UserRound, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { KeyboardEvent, MouseEvent, useEffect, useRef, useState } from "react"
@@ -210,6 +210,16 @@ export function SiteHeader() {
       <div className="header-actions">
         <SoundToggle />
 
+        {/* Área de clientes: enlace normal (no Link), la sirve el VPS a través de un rewrite. */}
+        <a
+          className="header-clients"
+          href="/clientes"
+          aria-label="Área de clientes"
+          title="Área de clientes"
+        >
+          <UserRound aria-hidden="true" size={18} strokeWidth={2.2} />
+        </a>
+
         <Link
           className="header-secondary-cta"
           href="/productos"
@@ -273,6 +283,14 @@ export function SiteHeader() {
               </Link>
             )
           })}
+          <a
+            className="mobile-nav-clients"
+            href="/clientes"
+            onClick={() => setOpen(false)}
+          >
+            <UserRound aria-hidden="true" size={18} strokeWidth={2.2} />
+            Área de clientes
+          </a>
           <Link
             className="mobile-nav-secondary"
             href="/productos"
