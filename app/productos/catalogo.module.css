@@ -175,3 +175,9 @@
 @media (prefers-reduced-motion: reduce) {
   .heroLink, .finalCopy > a { transition: none; }
 }
+
+.productBand { position:relative; z-index:2; margin-top:var(--header-height); display:flex; align-items:center; gap:.9rem; padding:.85rem var(--page-pad); background:var(--label-lime); color:var(--bench-graphite); border-bottom:1px solid var(--bench-graphite); font-weight:720; text-decoration:none; }
+.productBandLabel { padding:.2rem .5rem; border:1px solid var(--bench-graphite); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+.productBandGo { margin-left:auto; display:inline-flex; align-items:center; gap:.35rem; white-space:nowrap; }
+.productBand:hover .productBandGo { text-decoration:underline; }
+@media (max-width:500px) { .productBand { flex-wrap:wrap; gap:.5rem .7rem; font-size:.95rem; } }

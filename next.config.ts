@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
+// Solo la web de producción (main en Vercel) habla con el área de clientes real.
+// Preview de rama y local van a /clientes-dev (chat.satorus.es/clientes-dev), con su propia base de datos.
+const esProduccion = process.env.VERCEL_ENV === "production";
+
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_CLIENTES_BASE: esProduccion ? "/clientes" : "/clientes-dev",
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
@@ -13,13 +20,24 @@ const nextConfig: NextConfig = {
       "/productos/sportapp",
       "/proyectos/angel-mendoza",
       "/proyectos/enrolla2",
-    ].map((source) => ({ source, destination: "/productos", permanent: false }));
+    ].map((source) => ({ source, destination: "/productos", permanent: false }))
+      .concat(esProduccion ? [] : [
+        { source: "/clientes", destination: "/clientes-dev", permanent: false },
+        { source: "/clientes/:path*", destination: "/clientes-dev/:path*", permanent: false },
+      ]);
   },
   // Área de clientes: vive en el VPS (SQLite, vinculación de WhatsApp); aquí solo se sirve con la dirección satorus.es/clientes.
   async rewrites() {
+    if (esProduccion) {
+      return [
+        { source: "/clientes", destination: "https://chat.satorus.es/clientes" },
+        { source: "/clientes/:path*", destination: "https://chat.satorus.es/clientes/:path*" },
+      ];
+    }
+    // Preview y local: todo al entorno de desarrollo del área de clientes.
     return [
-      { source: "/clientes", destination: "https://chat.satorus.es/clientes" },
-      { source: "/clientes/:path*", destination: "https://chat.satorus.es/clientes/:path*" },
+      { source: "/clientes-dev", destination: "https://chat.satorus.es/clientes-dev" },
+      { source: "/clientes-dev/:path*", destination: "https://chat.satorus.es/clientes-dev/:path*" },
     ];
   },
   async headers() {

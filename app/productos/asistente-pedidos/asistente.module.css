@@ -1,0 +1,95 @@
+.page { --case-accent:var(--action-orange); padding-top:var(--header-height); }
+
+/* Escena del hero: móvil con una conversación de ejemplo sobre el campo naranja */
+.stage { display:flex; align-items:center; justify-content:center; min-height:clamp(30rem,46vw,42rem); }
+.phone { position:relative; z-index:1; width:min(100%,24rem); background:#efeae2; border:1px solid var(--bench-graphite); border-radius:1.6rem; box-shadow:0 1.5rem 3rem rgba(23,27,24,.22); overflow:hidden; transform:rotate(1.5deg); }
+.phoneTop { margin:0; padding:.9rem 1.1rem; display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; background:var(--bench-graphite); color:var(--cool-paper); font-weight:760; }
+.phoneTop small { font-weight:500; font-size:.72rem; opacity:.7; }
+.chat { padding:1rem .9rem; display:flex; flex-direction:column; gap:.55rem; font-size:.94rem; line-height:1.35; }
+.chat p { margin:0; max-width:86%; padding:.55rem .75rem; border-radius:.7rem; }
+.out { align-self:flex-start; background:white; border:1px solid rgba(23,27,24,.12); }
+.in { align-self:flex-end; background:#d9fdd3; border:1px solid rgba(23,27,24,.1); }
+.voice { font-style:italic; color:var(--graphite-soft); }
+.summary { margin:0; padding:.85rem 1.1rem; display:flex; flex-direction:column; gap:.15rem; background:var(--label-lime); border-top:1px solid var(--bench-graphite); }
+.summary span { font-size:.85rem; }
+
+.features { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.22); }
+.features li { padding:clamp(1.3rem,2.4vw,2rem); background:var(--bench-graphite); }
+.features span { display:block; margin-bottom:.9rem; color:var(--case-accent); font-weight:800; font-size:.8rem; letter-spacing:.1em; }
+.features h3 { margin:0 0 .6rem; font:700 clamp(1.4rem,2vw,1.9rem)/1 var(--font-display-family); }
+.features p { margin:0; color:rgba(242,241,234,.8); }
+
+/* Pasos: una ruta naranja que une los cuatro puntos */
+.steps { padding:var(--section-pad) var(--page-pad); }
+.route { position:relative; list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(1rem,2.5vw,2.5rem); }
+.route::before { content:""; position:absolute; top:1.5rem; left:1.5rem; right:1.5rem; height:3px; background:var(--action-orange); }
+.route li { position:relative; }
+.route li>span { position:relative; display:grid; place-items:center; width:3rem; height:3rem; margin-bottom:1.2rem; border-radius:50%; background:var(--action-orange); color:white; font:800 1.25rem/1 var(--font-display-family); }
+.route h3 { margin:0 0 .5rem; font:720 clamp(1.4rem,2vw,1.9rem)/1 var(--font-display-family); letter-spacing:-.02em; }
+.route p { margin:0; font-size:1.02rem; }
+
+.fit { background:var(--paper-muted); }
+
+.price,.faq { padding:var(--section-pad) var(--page-pad); display:grid; grid-template-columns:minmax(14rem,.65fr) minmax(20rem,1.35fr); gap:clamp(2rem,8vw,10rem); border-top:1px solid var(--line); }
+.price h2,.faq h2,.order h2 { margin:0; font:760 clamp(3rem,6vw,6.5rem)/.88 var(--font-display-family); letter-spacing:-.055em; }
+.priceList { margin:0; display:grid; gap:0; border-top:1px solid var(--bench-graphite); }
+.priceList>div { display:grid; grid-template-columns:minmax(10rem,.6fr) 1.4fr; gap:1.5rem; padding:1.6rem 0; border-bottom:1px solid var(--bench-graphite); }
+.priceList dt { font:720 clamp(1.4rem,2vw,1.9rem)/1 var(--font-display-family); }
+.priceList dd { margin:0; display:flex; flex-direction:column; gap:.4rem; }
+.priceList b { display:inline-block; align-self:flex-start; padding:.3rem .6rem; background:var(--label-lime); font-size:.95rem; }
+
+.faqList { border-top:1px solid var(--bench-graphite); }
+.faqList details { border-bottom:1px solid var(--bench-graphite); }
+.faqList summary { cursor:pointer; padding:1.25rem 0; font:700 clamp(1.15rem,1.6vw,1.45rem)/1.15 var(--font-display-family); list-style:none; display:flex; justify-content:space-between; gap:1rem; }
+.faqList summary::-webkit-details-marker { display:none; }
+.faqList summary::after { content:"+"; color:var(--action-orange); font-size:1.6rem; line-height:.8; }
+.faqList details[open] summary::after { content:"–"; }
+.faqList details p { margin:0 0 1.3rem; max-width:44rem; font-size:1.05rem; }
+
+/* Formulario: la hoja sobre el campo naranja */
+.order { padding:var(--section-pad) var(--page-pad); display:grid; grid-template-columns:minmax(16rem,.8fr) minmax(20rem,1.2fr); gap:clamp(2rem,6vw,7rem); align-items:start; background:var(--action-orange); color:var(--bench-graphite); }
+.orderCopy p:last-child { max-width:30rem; margin:1.6rem 0 0; font-size:1.15rem; }
+.form,.formDone { background:var(--cool-paper); border:1px solid var(--bench-graphite); padding:clamp(1.3rem,3vw,2.4rem); display:grid; gap:1.1rem; box-shadow:0 1.5rem 3rem rgba(23,27,24,.18); }
+.fieldRow { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
+.form label { display:grid; gap:.35rem; }
+.form label>span { font-size:.85rem; font-weight:760; }
+.form label em { font-style:normal; font-weight:400; color:var(--graphite-soft); }
+.form input:not([type="checkbox"]),.form select,.form textarea { width:100%; padding:.75rem .15rem; border:0; border-bottom:1.5px solid var(--bench-graphite); background:transparent; color:inherit; font:inherit; font-size:1.05rem; border-radius:0; }
+.form textarea { padding:.75rem; border:1.5px solid var(--bench-graphite); resize:vertical; }
+.form input:focus-visible,.form select:focus-visible,.form textarea:focus-visible { outline:3px solid var(--tool-blue); outline-offset:2px; }
+.consent { grid-template-columns:auto 1fr !important; align-items:start; gap:.6rem !important; }
+.consent input { width:1.2rem; height:1.2rem; margin-top:.15rem; accent-color:var(--action-orange); }
+.consent span { font-size:.92rem !important; font-weight:400 !important; }
+.consent a { color:inherit; }
+.trap { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.submit { justify-self:start; display:inline-flex; align-items:center; gap:.6rem; min-height:60px; padding:.9rem 1.1rem .9rem 1.25rem; border:0; border-radius:7px; background:var(--action-orange); color:white; font:inherit; font-weight:780; font-size:1.05rem; cursor:pointer; }
+.submit:hover { background:var(--tool-blue); }
+.submit:disabled { opacity:.75; cursor:wait; }
+.spin { animation:girar 1s linear infinite; }
+@keyframes girar { to { transform:rotate(360deg); } }
+.formError { margin:0; padding:.75rem .9rem; border-left:3px solid #b3261e; background:#fbe9e7; color:#5c1410; }
+.formDoneTitle { margin:0; font:760 clamp(2.4rem,4vw,3.6rem)/.9 var(--font-display-family); letter-spacing:-.04em; }
+.formDone p:last-child { margin:0; font-size:1.1rem; }
+
+@media (prefers-reduced-motion:reduce) { .spin { animation:none; } .phone { transform:none; } }
+@media (max-width:1000px) {
+  .features { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .route { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:2.5rem; }
+  .route::before { display:none; }
+}
+@media (max-width:800px) {
+  .features { grid-template-columns:1fr; }
+  .route { grid-template-columns:1fr; }
+  .route li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; }
+  .route li>span { margin:0; }
+  .price,.faq,.order { grid-template-columns:1fr; }
+  .priceList>div { grid-template-columns:1fr; gap:.6rem; }
+  .fieldRow { grid-template-columns:1fr; }
+  .stage { min-height:auto; padding:2rem 1rem; }
+}
+
+/* Columnas estrechas: titulares algo más pequeños para que no se partan palabras */
+.page h2 { overflow-wrap:normal; word-break:normal; hyphens:manual; }
+@media (min-width:801px) {
+  .page section>div:first-child>h2,.price h2,.faq h2,.order h2 { font-size:clamp(2.6rem,4.3vw,5rem); }
+}

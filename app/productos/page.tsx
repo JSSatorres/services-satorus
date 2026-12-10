@@ -27,6 +27,11 @@ export default function ProjectsPage() {
     <>
       <SiteHeader />
       <main id="contenido" className={styles.page}>
+        <Link href="/productos/asistente-pedidos" className={styles.productBand}>
+          <span className={styles.productBandLabel}>Producto</span>
+          <span>Asistente de pedidos por WhatsApp</span>
+          <span className={styles.productBandGo}>Ver <MoveUpRight aria-hidden="true" size={17} /></span>
+        </Link>
         <section className={styles.hero} aria-labelledby="projects-title">
           <div className={styles.heroCopy}>
             <p className={styles.heroLabel}>Proyectos reales. Decisiones visibles.</p>
