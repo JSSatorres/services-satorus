@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
       "/proyectos/angel-mendoza",
       "/proyectos/enrolla2",
     ].map((source) => ({ source, destination: "/proyectos", permanent: false }))
+      // Atajo al panel de administración de Satorus (vive en el área de clientes; pide entrar como admin).
+      .concat([{ source: "/admin", destination: esProduccion ? "/clientes/admin" : "/clientes-dev/admin", permanent: false }])
       .concat(esProduccion ? [] : [
         { source: "/clientes", destination: "/clientes-dev", permanent: false },
         { source: "/clientes/:path*", destination: "/clientes-dev/:path*", permanent: false },
