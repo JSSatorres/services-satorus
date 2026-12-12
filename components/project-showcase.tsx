@@ -3,11 +3,11 @@
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Boxes, Globe2 } from "lucide-react";
+import { ArrowUpRight, Boxes, Globe2, Lock } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import type { ProjectCatalogItem } from "@/lib/project-catalog";
+import type { ProjectCatalogItem, ProjectVisualDetail } from "@/lib/project-catalog";
 import { PidotecaJourneyScene } from "@/components/pidoteca-journey-scene";
 import styles from "./project-showcase.module.css";
 import { cue } from "@/lib/sound/gsap";
@@ -20,8 +20,6 @@ type ProjectShowcaseProps = {
   items: ProjectCatalogItem[];
 };
 
-/** Recorrido vertical de la imagen dentro de su marco, en % de su propio alto. */
-const DRIFT = 3;
 /** Tramo entre un texto y el siguiente, normalizado. */
 const STEP = 1;
 /**
@@ -33,9 +31,12 @@ const STEP = 1;
 const HOLD = 0.34;
 /** Ventana en la que ocurre el relevo, dentro del tramo. */
 const SWAP = 0.44;
-/** Holgura para que ese recorrido nunca descubra un borde del marco. */
-const MEDIA_SCALE = 1 + (DRIFT * 2) / 100 + 0.04;
-
+/**
+ * Parte del alto de un bloque de texto, a cada lado de su punto de lectura,
+ * durante la que la página se desplaza dentro de la ventana. Empieza cuando el
+ * relevo anterior va por la mitad y termina al arrancar el siguiente.
+ */
+const READ_SPAN = 0.45;
 const KIND_COPY = {
   app: { label: "App", link: "Ver el proyecto", anchor: "apps" },
   web: { label: "Web", link: "Leer el caso completo", anchor: "webs" },
@@ -83,12 +84,83 @@ function LectorLanguagePairs() {
 }
 
 /**
+ * Capturas que siguen a la principal en la página que se desplaza dentro de la
+ * ventana (móvil). Las verticales no entran: a lo ancho de una página quedarían
+ * enormes.
+ */
+function pageExtras(project: ProjectCatalogItem): ProjectVisualDetail[] {
+  if (project.slug === "pidoteca") return [];
+  return project.details.filter((detail) => detail.size && !detail.portrait);
+}
+
+/** Dirección que se enseña en la barra de la ventana. */
+function addressOf(project: ProjectCatalogItem) {
+  if (project.domain) return project.domain.split(" · ")[0];
+  if (project.href.startsWith("https://")) return new URL(project.href).hostname.replace(/^www\./, "");
+  return `satorus.es${project.href}`;
+}
+
+/**
+ * La ventana de navegador que llena la pantalla: barra con la dirección del
+ * proyecto y, debajo, la página. En móvil es lo único que se ve (sin portátil
+ * alrededor) y la página lleva varias capturas seguidas que se desplazan al
+ * leer; en escritorio va dentro del portátil con la captura principal.
+ */
+function BrowserPage({ project, children }: { project: ProjectCatalogItem; children?: ReactNode }) {
+  // Una captura de página completa se queda en su portada: el resto de esa
+  // página (bloques que sólo aparecen al desplazarse) sale en blanco.
+  const fullPage = project.imageSize[1] / project.imageSize[0] > 2;
+
+  return (
+    <>
+      <div className={styles.browserBar} aria-hidden="true">
+        <span className={styles.browserDots}><i /><i /><i /></span>
+        <span className={styles.browserAddress}>
+          <Lock />
+          {addressOf(project)}
+        </span>
+      </div>
+      <div className={styles.viewport}>
+        {children ?? (
+          <div className={styles.page}>
+            <div className={styles.pageCover} data-crop={fullPage || undefined}>
+              <Image
+                className={styles.pageShot}
+                src={project.image}
+                alt={project.imageAlt}
+                width={project.imageSize[0]}
+                height={project.imageSize[1]}
+                sizes="(max-width: 860px) 92vw, 34rem"
+              />
+            </div>
+            {pageExtras(project).map((detail) => (
+              <figure className={styles.pageExtra} key={detail.image}>
+                <Image
+                  className={styles.pageShot}
+                  src={detail.image}
+                  alt={detail.alt}
+                  width={detail.size![0]}
+                  height={detail.size![1]}
+                  sizes="92vw"
+                />
+                <figcaption>{detail.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        <span className={styles.scrollThumb} aria-hidden="true" />
+      </div>
+    </>
+  );
+}
+
+/**
  * Portátil en 3D, sólo con CSS: tapa con marco, cámara y reflejo, y base con
  * teclado (teclas de verdad, quietas y nítidas) y trackpad tumbada en
  * perspectiva, girado en oblicuo. Se inclina hacia el ratón y el reflejo de la
  * pantalla le sigue; no flota, para que el teclado no tiemble al redibujarse.
- * La captura va dentro de la pantalla (los hijos), así que la deriva y el
- * relevo de la vitrina siguen funcionando igual.
+ * La ventana con la captura va dentro de la pantalla (los hijos). En móvil el
+ * portátil desaparece por CSS y queda sólo esa ventana, a todo lo ancho.
  */
 function LaptopScene({ children, extras }: { children: ReactNode; extras?: ReactNode }) {
   const laptopRef = useRef<HTMLDivElement>(null);
@@ -99,8 +171,8 @@ function LaptopScene({ children, extras }: { children: ReactNode; extras?: React
     const box = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
     const y = (event.clientY - box.top) / box.height - 0.5;
-    laptop.style.setProperty("--ry", `${-12 + x * 14}deg`);
-    laptop.style.setProperty("--rx", `${12 - y * 8}deg`);
+    laptop.style.setProperty("--ry", `${-9 + x * 12}deg`);
+    laptop.style.setProperty("--rx", `${9 - y * 6}deg`);
     laptop.style.setProperty("--glare-x", `${50 + x * 60}%`);
     event.currentTarget.style.setProperty("--px", x.toFixed(3));
     event.currentTarget.style.setProperty("--py", y.toFixed(3));
@@ -211,16 +283,12 @@ function headerOffset() {
  *
  * En móvil la misma mecánica se reparte en vertical: el marco se queda pegado
  * bajo la cabecera y el texto va rotando por debajo, un proyecto por pantalla.
+ * Ahí no hay portátil: cada proyecto es una ventana de navegador y su página
+ * se desplaza sola mientras se lee el texto.
  *
  * Quedarse quieto es cosa de `position: sticky` (ver el módulo CSS), no del
- * `pin` de ScrollTrigger: aquí sólo se scrubea la máscara y el color.
- *
- * La deriva de la imagen va en `transform` y no en `object-position` como en la
- * referencia: las capturas mezclan proporciones (escritorio ancho, página
- * completa muy alta, móvil vertical) y `object-position` sólo se mueve cuando
- * el recorte deja margen en ese eje, así que en la mitad no haría nada. El
- * `transform` vive en la imagen y la máscara en un envoltorio sin transformar,
- * para que el corte del relevo siga siendo recto.
+ * `pin` de ScrollTrigger: aquí sólo se scrubea la máscara, el color y el
+ * desplazamiento de cada página.
  */
 export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShowcaseProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -257,35 +325,17 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
           const select = gsap.utils.selector(stage);
           const frameBoxes = select<HTMLElement>(`.${styles.frame}`);
           const clips = select<HTMLElement>(`.${styles.frameClip}`);
-          const images = frameBoxes.map((frame) =>
-            Array.from(frame.querySelectorAll<HTMLImageElement>(`.${styles.frameMedia} img`))
-              .find((image) => getComputedStyle(image).display !== "none"),
-          );
           const infos = select<HTMLElement>(`.${styles.info}`);
 
           const stageColors = infos.map((info) =>
             getComputedStyle(info).getPropertyValue("--stage-bg").trim(),
           );
 
-          // Sin deriva en dos casos. Una captura que se muestra entera sobre su
-          // color no tiene recorte de sobra, y ampliarla le comería los bordes.
-          // Y en apilado el marco es pequeño: el 10% de zoom que pide la deriva
-          // se lleva por delante el titular de la captura, que es justo lo que
-          // hay que leer. El relevo por máscara ya carga con el efecto.
-          const driftOf = (index: number) =>
-            side && frameBoxes[index]?.dataset.fit !== "contain" && frameBoxes[index]?.dataset.imageFit !== "contain" ? DRIFT : 0;
-
-          // En móvil el recorte deja margen a los lados y por abajo: el portátil
-          // sobresale de su hueco como un objeto de verdad, sin cortarse.
+          // En móvil el recorte deja margen a los lados y por abajo, para que la
+          // sombra de la ventana no se corte.
           const clipRest = side ? "inset(0% 0% 0% 0%)" : "inset(0% -14% -18% -14%)";
           const clipGone = side ? "inset(0% 0% 100% 0%)" : "inset(0% -14% 100% -14%)";
           gsap.set(clips, { clipPath: clipRest });
-          images.forEach((image, index) => {
-            if (image) gsap.set(image, {
-              scale: driftOf(index) ? MEDIA_SCALE : 1,
-              yPercent: driftOf(index),
-            });
-          });
           // El marco apilado lleva su propio fondo a juego, porque se sale del
           // margen de página para tapar el texto que pasa por detrás.
           const tinted = [section, visuals];
@@ -317,8 +367,7 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
           // Un relevo por bloque de texto. Cada tramo dura `STEP`, que es lo que
           // mide el hueco entre un texto y el siguiente: el barrido espera
           // `HOLD` y se resuelve en `SWAP`, así que la imagen aguanta mientras
-          // su texto se lee y ya está puesta cuando llega el siguiente. La
-          // deriva sí recorre el tramo entero: es un movimiento de fondo.
+          // su texto se lee y ya está puesta cuando llega el siguiente.
           clips.forEach((clip, index) => {
             const next = clips[index + 1];
             if (!next) return;
@@ -345,11 +394,38 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
                 );
             // Sonido: una pasada de aire en cada relevo de proyecto.
             cue(swap, HOLD + 0.04, "swap");
-            const currentImage = images[index];
-            const nextImage = images[index + 1];
-            if (currentImage) swap.to(currentImage, { yPercent: -driftOf(index), duration: STEP }, 0);
-            if (nextImage) swap.to(nextImage, { yPercent: 0, duration: STEP }, 0);
+            // El tramo mide `STEP` aunque el barrido acabe antes.
+            swap.set({}, {}, STEP);
             timeline.add(swap);
+          });
+
+          // La página de cada proyecto se desplaza dentro de su ventana mientras
+          // su texto está en el sitio de lectura. Si la página cabe entera (lo
+          // normal en escritorio) no hay recorrido y la barra no se enseña.
+          frameBoxes.forEach((frame, index) => {
+            const info = infos[index];
+            const viewport = frame.querySelector<HTMLElement>(`.${styles.viewport}`);
+            const page = viewport?.querySelector<HTMLElement>(`.${styles.page}`);
+            const thumb = viewport?.querySelector<HTMLElement>(`.${styles.scrollThumb}`);
+            if (!info || !viewport || !page || !thumb) return;
+
+            const travel = () => Math.max(0, page.offsetHeight - viewport.clientHeight);
+            const reach = () => info.offsetHeight * READ_SPAN;
+
+            gsap
+              .timeline({
+                defaults: { ease: "sine.inOut", duration: 1 },
+                scrollTrigger: {
+                  trigger: info,
+                  start: () => `center top+=${restCenter() + reach()}`,
+                  end: () => `center top+=${restCenter() - reach()}`,
+                  scrub: 0.5,
+                  invalidateOnRefresh: true,
+                  onRefresh: () => gsap.set(thumb, { autoAlpha: travel() > 8 ? 1 : 0 }),
+                },
+              })
+              .fromTo(page, { y: 0 }, { y: () => -travel() }, 0)
+              .fromTo(thumb, { top: "0%" }, { top: "76%" }, 0);
           });
 
           return () => {
@@ -391,6 +467,9 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
               ? project.kind === "app" ? "Visitar la aplicación" : "Visitar la web"
               : kind.link;
             const familyIndex = project.kind === "app" ? ++appSeen : ++webSeen;
+            // Lo que ya va en la página de la ventana no se repite bajo el texto.
+            const inPage = pageExtras(project);
+            const mobileDetails = project.details.filter((detail) => !inPage.includes(detail)).slice(0, 2);
 
             return (
               <article
@@ -440,12 +519,13 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
                     {project.highlights.map((module) => <li key={module}>{module}</li>)}
                   </ul>
                 )}
-                {project.details.length > 0 && (
+                {mobileDetails.length > 0 && (
                   <div
                     className={styles.mobileDetails}
+                    data-count={mobileDetails.length}
                     aria-label={`Detalles visuales de ${project.name}`}
                   >
-                    {project.details.slice(0, 2).map((detail) => (
+                    {mobileDetails.map((detail) => (
                       <figure className={styles.mobileDetail} key={detail.image}>
                         <div className={styles.mobileDetailMedia} data-fit={detail.portrait ? "contain" : undefined} data-focus={detail.focus}>
                           <Image
@@ -485,8 +565,6 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
                 data-accent={project.accent}
                 data-project={project.slug}
                 data-kind={project.kind}
-                data-fit={project.portrait ? "contain" : undefined}
-                data-image-fit={project.imageFit}
                 style={{ "--order": index, zIndex: items.length - index } as CSSProperties}
               >
                 <div className={styles.frameClip}>
@@ -495,18 +573,13 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
                       <div className={styles.laptopHolder}>
                         <LaptopScene extras={<FloatingDetails project={project} />}>
                           {project.slug === "pidoteca" ? (
-                            <div className={styles.screenScene}>
-                              <PidotecaJourneyScene compact />
-                            </div>
+                            <BrowserPage project={project}>
+                              <div className={styles.screenScene}>
+                                <PidotecaJourneyScene compact />
+                              </div>
+                            </BrowserPage>
                           ) : (
-                            <div className={styles.frameMedia}>
-                              <Image
-                                src={project.image}
-                                alt={project.imageAlt}
-                                fill
-                                sizes="(max-width: 860px) 90vw, 34rem"
-                              />
-                            </div>
+                            <BrowserPage project={project} />
                           )}
                         </LaptopScene>
                       </div>

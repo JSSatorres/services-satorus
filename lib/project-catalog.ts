@@ -6,6 +6,8 @@ export type ProjectVisualDetail = {
   label: string;
   portrait?: boolean;
   focus?: "middle" | "lower";
+  /** Ancho y alto reales de la captura: con ellos puede ir en la página que se desplaza dentro de la ventana. */
+  size?: [number, number];
   /** Captura panorámica: se enseña entera, a todo lo ancho de la tablet, sin recortar los lados. */
   wide?: boolean;
 };
@@ -22,6 +24,8 @@ export type ProjectCatalogItem = {
   reason: string;
   href: string;
   image: string;
+  /** Ancho y alto reales de la captura principal. */
+  imageSize: [number, number];
   mobileImage?: string;
   imageAlt: string;
   imageFit?: "contain";
@@ -55,11 +59,12 @@ export const appProjects: ProjectCatalogItem[] = [
     reason: "En lugar de encajar su negocio en un programa genérico, partimos de cómo trabaja su equipo y lo construimos a partir de ahí.",
     href: "/proyectos/goblintrader",
     image: "/projects/goblintrader/overview-desktop.webp",
+    imageSize: [1920, 1200],
     mobileImage: "/projects/goblintrader/overview-mobile.webp",
     imageAlt: "Panel de GoblinTrader con la caja del día, un móvil con el control horario y un ticket con código Verifactu",
     details: [
-      { image: "/projects/goblintrader/historico-material.webp", alt: "Histórico de material de GoblinTrader con los datos ocultos por ser información reservada", label: "Histórico de material · datos reservados" },
-      { image: "/projects/goblintrader/panel-inicio.webp", alt: "Panel de inicio de GoblinTrader con los avisos internos ocultos por ser información reservada", label: "Panel del empleado · datos reservados" },
+      { image: "/projects/goblintrader/historico-material.webp", size: [1882, 813], alt: "Histórico de material de GoblinTrader con los datos ocultos por ser información reservada", label: "Histórico de material · datos reservados" },
+      { image: "/projects/goblintrader/panel-inicio.webp", size: [1890, 741], alt: "Panel de inicio de GoblinTrader con los avisos internos ocultos por ser información reservada", label: "Panel del empleado · datos reservados" },
     ],
     accent: "green",
     highlights: ["Caja y tickets", "Verifactu", "Compras", "Stock y almacén", "Empleados", "Fichaje", "Control de accesos"],
@@ -77,10 +82,11 @@ export const appProjects: ProjectCatalogItem[] = [
     reason: "Un mismo recorrido permite seguir el turno sin volver a juntar papeles y mensajes.",
     href: "https://pidoteca.com/",
     image: "/projects/pidoteca/overview.png",
+    imageSize: [1265, 712],
     imageAlt: "Landing y panel de gestión de Pidoteca",
     details: [
-      { image: "/projects/pidoteca/customer-ordering-journey-wide.png", alt: "Recorrido de pedido de Pidoteca, de elegir un plato a revisar una cesta vacía", label: "De la carta al pedido" },
-      { image: "/projects/pidoteca/table-status-dashboard.png", alt: "Panel de Pidoteca con el estado de las mesas del restaurante", label: "Estado de mesas" },
+      { image: "/projects/pidoteca/customer-ordering-journey-wide.png", size: [1672, 941], alt: "Recorrido de pedido de Pidoteca, de elegir un plato a revisar una cesta vacía", label: "De la carta al pedido" },
+      { image: "/projects/pidoteca/table-status-dashboard.png", size: [2310, 1165], alt: "Panel de Pidoteca con el estado de las mesas del restaurante", label: "Estado de mesas" },
     ],
     accent: "blue",
   },
@@ -97,6 +103,7 @@ export const appProjects: ProjectCatalogItem[] = [
     reason: "La traducción acompaña al texto para que la consulta no rompa la lectura.",
     href: "/lector-bilingue",
     image: "/products/lector-bilingue/reading-tablet-desktop.webp",
+    imageSize: [1600, 900],
     mobileImage: "/products/lector-bilingue/reading-tablet-mobile.webp",
     imageAlt: "Tablet Android con un libro abierto en inglés y español y una frase conectada entre ambos idiomas",
     imageFit: "contain",
@@ -119,9 +126,10 @@ export const appProjects: ProjectCatalogItem[] = [
     reason: "Reunir la información por equipos y sedes facilita preparar el trabajo cotidiano.",
     href: "https://manage-sport-app.vercel.app/",
     image: "/projects/sportapp/panel-2026.webp",
+    imageSize: [1800, 1125],
     imageAlt: "Panel de rendimiento de SportApp con las sesiones de la semana por equipo, la asistencia y los documentos recientes del club",
     details: [
-      { image: "/projects/sportapp/sesion-pizarra-2026.webp", alt: "Sesión de entrenamiento en SportApp: bloques con sus minutos y la pizarra con la jugada en la pista", label: "Cada sesión, con su pizarra" },
+      { image: "/projects/sportapp/sesion-pizarra-2026.webp", size: [1200, 900], alt: "Sesión de entrenamiento en SportApp: bloques con sus minutos y la pizarra con la jugada en la pista", label: "Cada sesión, con su pizarra" },
       { image: "/projects/sportapp/panel-movil-2026.webp", alt: "Panel de SportApp en el móvil con la semana y las sesiones del día", label: "También en el móvil", portrait: true },
     ],
     accent: "orange",
@@ -141,11 +149,12 @@ export const appProjects: ProjectCatalogItem[] = [
     reason: "Un laboratorio de alta estética no encaja en un software genérico: el portal sigue su forma de trabajar, del pedido al envío.",
     href: "https://www.oleoden.com/#portal",
     image: "/projects/oleoden-portal/portal-v2-desktop.webp",
+    imageSize: [1920, 1200],
     mobileImage: "/projects/oleoden-portal/portal-mobile.webp",
     imageAlt: "Portal de clínicas de Oleoden en escritorio, con la lista de pedidos y el detalle de un caso, junto a un móvil con la misma lista",
     details: [
-      { image: "/projects/oleoden-portal/seguimiento-pedido.webp", alt: "Detalle de un pedido en el portal de Oleoden con su progreso, fecha de entrega e importe", label: "Cada caso, paso a paso", wide: true },
-      { image: "/projects/oleoden-portal/formulario-pedido.webp", alt: "Formulario de nuevo pedido del portal de clínicas de Oleoden", label: "Pedidos en un minuto", wide: true },
+      { image: "/projects/oleoden-portal/seguimiento-pedido.webp", size: [1560, 650], alt: "Detalle de un pedido en el portal de Oleoden con su progreso, fecha de entrega e importe", label: "Cada caso, paso a paso", wide: true },
+      { image: "/projects/oleoden-portal/formulario-pedido.webp", size: [1580, 620], alt: "Formulario de nuevo pedido del portal de clínicas de Oleoden", label: "Pedidos en un minuto", wide: true },
     ],
     accent: "gold",
     highlights: ["Pedidos online", "Estado en tiempo real", "Escaneos y fotos", "Historial del caso", "Facturas", "Versión móvil"],
@@ -166,10 +175,11 @@ export const webProjects: ProjectCatalogItem[] = [
     reason: "Ordenamos especialización, servicios y contacto para que quien llega sepa si encaja y cómo hablar con él.",
     href: "https://angelmendoza.es/",
     image: "/projects/angel-mendoza/site-desktop.png",
+    imageSize: [1425, 7333],
     imageAlt: "Página web de Ángel Mendoza vista en escritorio",
     details: [
       { image: "/projects/angel-mendoza/site-mobile.png", alt: "Web de Ángel Mendoza vista en móvil", label: "También en móvil", portrait: true },
-      { image: "/projects/angel-mendoza/angel-consulta.png", alt: "Sección de consulta de la web de Ángel Mendoza", label: "Camino al contacto" },
+      { image: "/projects/angel-mendoza/angel-consulta.png", size: [1536, 1024], alt: "Sección de consulta de la web de Ángel Mendoza", label: "Camino al contacto" },
       { image: "/projects/angel-mendoza/angel-expodental.png", alt: "Ángel Mendoza en un evento del sector dental", label: "Experiencia en el sector", portrait: true },
     ],
     accent: "cyan",
@@ -188,12 +198,13 @@ export const webProjects: ProjectCatalogItem[] = [
     reason: "Producto, carta, obrador y local forman un recorrido claro en vez de competir por atención.",
     href: "https://enrolla2.com/",
     image: "/projects/enrolla2/galeria-rolls-centrada.png",
+    imageSize: [1774, 887],
     mobileImage: "/projects/enrolla2/galeria-rolls-movil.png",
     imageAlt: "Galería verde de Enrolla2 con fotos de cinnamon rolls dispuestas en abanico",
     imageFit: "contain",
     details: [
-      { image: "/projects/enrolla2/productos-carta.png", alt: "Sección de la carta de Enrolla2 con seis sabores de rolls", label: "La carta" },
-      { image: "/projects/enrolla2/opiniones-desktop.png", alt: "Opiniones de clientes de Enrolla2 publicadas en Google", label: "Opiniones en Google" },
+      { image: "/projects/enrolla2/productos-carta.png", size: [3708, 1870], alt: "Sección de la carta de Enrolla2 con seis sabores de rolls", label: "La carta" },
+      { image: "/projects/enrolla2/opiniones-desktop.png", size: [2197, 1267], alt: "Opiniones de clientes de Enrolla2 publicadas en Google", label: "Opiniones en Google" },
     ],
     accent: "rose",
     domain: "enrolla2.com · Valencia",
@@ -211,11 +222,12 @@ export const webProjects: ProjectCatalogItem[] = [
     reason: "En alta estética el detalle lo es todo: fotografía de producto, tipografía fina y dorado sobrio para que la web transmita oficio, no catálogo.",
     href: "https://www.oleoden.com/",
     image: "/projects/oleoden/hero-desktop.webp",
+    imageSize: [2880, 1800],
     imageAlt: "Portada de la web de Oleoden con coronas dentales sobre fondo oscuro y el titular «Prótesis dental fija de alta estética»",
     details: [
       { image: "/projects/oleoden/hero-mobile.webp", alt: "Web de Oleoden vista en móvil", label: "También en móvil", portrait: true },
-      { image: "/projects/oleoden/servicios.webp", alt: "Sección de servicios de Oleoden con fotografías de carillas, coronas e implantes", label: "Servicios con fotografía propia" },
-      { image: "/projects/oleoden/mapa-envios.webp", alt: "Mapa en relieve de España con Granada marcada, de la sección de envíos de Oleoden", label: "Envíos a toda España" },
+      { image: "/projects/oleoden/servicios.webp", size: [2880, 1200], alt: "Sección de servicios de Oleoden con fotografías de carillas, coronas e implantes", label: "Servicios con fotografía propia" },
+      { image: "/projects/oleoden/mapa-envios.webp", size: [1160, 660], alt: "Mapa en relieve de España con Granada marcada, de la sección de envíos de Oleoden", label: "Envíos a toda España" },
     ],
     accent: "gold",
     domain: "oleoden.com · Granada",
