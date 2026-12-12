@@ -613,14 +613,30 @@ summary {
 }
 
 /* Entre tableta y escritorio pequeño no caben los dos botones y los enlaces
-   se partían en dos líneas: se queda la acción principal. */
+   se partían en dos líneas: se queda la acción principal. Con «Productos» en el
+   menú el tramo llega hasta 1280px. */
 .desktop-nav a {
   white-space: nowrap;
 }
 
-@media (min-width: 901px) and (max-width: 1100px) {
+@media (min-width: 901px) and (max-width: 1280px) {
   .header-secondary-cta {
     display: none;
+  }
+}
+
+/* Hasta 1100px los cinco enlaces van justos: la cabecera deja de reservar a la
+   izquierda el mismo ancho que los botones y los enlaces se acercan. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .site-header {
+    grid-template-columns: auto 1fr auto;
+    gap: 1.25rem;
+  }
+
+  .desktop-nav {
+    justify-content: center;
+    gap: clamp(0.8rem, 1.6vw, 1.6rem);
+    font-size: clamp(0.9rem, 0.6rem + 0.5vw, 0.98rem);
   }
 }
 

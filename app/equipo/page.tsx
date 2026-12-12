@@ -45,7 +45,7 @@ export default function TeamPage() {
             <Link className={styles.closingPrimary} href="/#contacto">
               Cuéntanos tu caso <MoveUpRight aria-hidden="true" size={20} />
             </Link>
-            <Link className={styles.closingSecondary} href="/productos">
+            <Link className={styles.closingSecondary} href="/proyectos">
               Ver lo que hemos hecho
             </Link>
           </div>

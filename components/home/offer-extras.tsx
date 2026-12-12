@@ -149,7 +149,7 @@ const previews = [
  * proyectos y el texto corre como una cinta (en táctil, al entrar en pantalla). Al pulsar, un círculo naranja
  * crece desde el punto del clic hasta cubrir la pantalla y entonces navega.
  */
-export function ProjectsCta({ href = "/productos" }: { href?: string }) {
+export function ProjectsCta({ href = "/proyectos" }: { href?: string }) {
   const router = useRouter()
   const reduce = useHydratedReducedMotion()
   const root = useRef<HTMLAnchorElement>(null)

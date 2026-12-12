@@ -1,0 +1,278 @@
+/* /productos: portada de los productos. Hoja de papel, campos de color con peso y una lista que se lee como libro mayor. */
+.page { padding-top: var(--header-height); background: var(--cool-paper); color: var(--bench-graphite); }
+
+.label {
+  margin: 0 0 1.1rem;
+  font-size: .78rem;
+  font-weight: 780;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Hero: la promesa a la izquierda y, sobre el campo azul, la nota que separa proyecto y producto. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(4rem, 7vw, 7rem) var(--page-pad) clamp(3.5rem, 6vw, 6rem);
+}
+.heroCopy { max-width: 40rem; }
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(3.6rem, 5.8vw, 6.2rem);
+  font-variation-settings: "wdth" 64, "wght" 800;
+  line-height: .86;
+  letter-spacing: -.045em;
+}
+.hero h1 span { display: block; text-wrap: balance; }
+.hero h1 span + span { margin-top: .08em; color: var(--action-orange-dark); }
+.lead {
+  max-width: 33rem;
+  margin: 1.8rem 0 2rem;
+  font-size: clamp(1.08rem, 1.45vw, 1.3rem);
+  line-height: 1.48;
+}
+.heroActions,
+.closingActions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3.3rem;
+  padding: .8rem 1.25rem;
+  border-radius: 999px;
+  background: var(--bench-graphite);
+  color: white;
+  font-weight: 760;
+  text-decoration: none;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.primary:hover { background: var(--tool-blue); transform: translateY(-2px); }
+.quiet {
+  color: inherit;
+  font-weight: 720;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .25em;
+}
+.quiet:hover { color: var(--action-orange-dark); }
+
+.ledger {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(24rem, 40vw, 36rem);
+  padding: clamp(1.4rem, 3.5vw, 3.2rem);
+  background: var(--tool-blue);
+}
+.ledger::before {
+  content: "";
+  position: absolute;
+  inset: -1rem 14% auto -1.2rem;
+  height: 52%;
+  border: 1px solid var(--bench-graphite);
+  transform: rotate(-3deg);
+}
+.ledgerNote {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin: 0 0 -.6rem .8rem;
+  padding: .45rem .75rem;
+  background: var(--label-lime);
+  border: 1px solid var(--bench-graphite);
+  font-weight: 780;
+  transform: rotate(-2deg);
+}
+.ledger table {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cool-paper);
+  border: 1px solid var(--bench-graphite);
+  box-shadow: 0 1.5rem 3rem rgba(23, 27, 24, .24);
+  transform: rotate(1deg);
+  font-size: clamp(.92rem, 1.15vw, 1.05rem);
+}
+.ledger th,
+.ledger td { padding: 1rem clamp(.6rem, 1.4vw, 1.1rem); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.ledger tbody tr:last-child > * { border-bottom: 0; }
+.ledger thead th {
+  padding-top: 1.5rem;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-variation-settings: "wdth" 80, "wght" 760;
+  letter-spacing: -.02em;
+  border-bottom: 1px solid var(--bench-graphite);
+}
+.ledger tbody th { width: 28%; font-size: .74rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; color: var(--graphite-soft); }
+.ledger tr > :last-child { background: color-mix(in srgb, var(--label-lime) 55%, transparent); font-weight: 720; }
+
+/* Lista de productos: cada uno, una franja con su texto sobre papel y su escena sobre un campo de color. */
+.list { border-top: 1px solid var(--bench-graphite); }
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  border-bottom: 1px solid var(--bench-graphite);
+  scroll-margin-top: var(--header-height);
+}
+.product + .product .productStage { order: -1; }
+.product + .product { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.orange { --field: var(--action-orange); }
+.blue { --field: var(--tool-blue); }
+
+.productCopy { padding: clamp(3.5rem, 7vw, 7rem) var(--page-pad); }
+.productMeta {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 0 0 1.4rem;
+  font-size: .78rem;
+  font-weight: 780;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.productMeta span {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--field);
+  color: white;
+  font: 800 1rem/1 var(--font-display-family);
+  letter-spacing: 0;
+}
+.product h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(3rem, 5.2vw, 5.6rem);
+  font-variation-settings: "wdth" 72, "wght" 790;
+  line-height: .88;
+  letter-spacing: -.05em;
+}
+.productPromise {
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  font-variation-settings: "wdth" 84, "wght" 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.productText { max-width: 36rem; margin: 1.1rem 0 1.6rem; font-size: 1.08rem; line-height: 1.5; }
+.points {
+  max-width: 36rem;
+  margin: 0 0 2.2rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--bench-graphite);
+}
+.points li {
+  position: relative;
+  padding: .75rem 0 .75rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+}
+.points li::before {
+  content: "";
+  position: absolute;
+  left: .1rem;
+  top: 1.12rem;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--field);
+}
+.productActions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.2rem;
+  padding: .8rem 1.15rem;
+  border: 1px solid var(--bench-graphite);
+  background: var(--bench-graphite);
+  color: white;
+  font-weight: 760;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.go:hover { background: var(--field); border-color: var(--field); }
+.goQuiet {
+  color: inherit;
+  font-weight: 720;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .25em;
+}
+.goQuiet:hover { text-decoration-color: var(--field); }
+
+.productStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(26rem, 38vw, 36rem);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  overflow: hidden;
+  background: var(--field);
+}
+.productStage::before {
+  content: "";
+  position: absolute;
+  inset: 12% 10% auto 14%;
+  height: 46%;
+  border: 1px solid var(--bench-graphite);
+  transform: rotate(-4deg);
+}
+
+/* Cierre: lo que no está en la lista, a medida. */
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, .8fr);
+  gap: clamp(2rem, 7vw, 8rem);
+  align-items: end;
+  padding: var(--section-pad) var(--page-pad);
+}
+.closing h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(3rem, 4.6vw, 5rem);
+  font-variation-settings: "wdth" 74, "wght" 790;
+  line-height: .92;
+  letter-spacing: -.045em;
+}
+.closing h2 span { color: var(--action-orange-dark); }
+.closingText p { max-width: 34rem; margin: 0 0 1.8rem; font-size: 1.1rem; line-height: 1.5; }
+.closing .primary { background: var(--action-orange); }
+.closing .primary:hover { background: var(--action-orange-dark); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 3.5rem; }
+  .ledger { min-height: 0; padding: 2.4rem 1.1rem 2rem; }
+  .product,
+  .product + .product { grid-template-columns: 1fr; }
+  .product + .product .productStage { order: 0; }
+  .productCopy { padding-bottom: 2.5rem; }
+  .productStage { min-height: 0; padding: 3rem 1.25rem; }
+  .closing { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 500px) {
+  .hero h1 { font-size: clamp(3.2rem, 15vw, 4.2rem); }
+  .ledger table { transform: none; }
+  .ledger tbody th { width: 30%; font-size: .66rem; }
+  .product h2 { font-size: clamp(2.7rem, 12vw, 3.4rem); }
+  .closing h2 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary, .go { transition: none; }
+  .primary:hover { transform: none; }
+}

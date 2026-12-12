@@ -492,7 +492,7 @@ const offersRight = (
           project={goblin}
         />
       </ol>
-      <a className="bk-offers-cta" href="/productos">
+      <a className="bk-offers-cta" href="/proyectos">
         Mirar algunos de los proyectos <ArrowRight size="1.1em" aria-hidden="true" />
       </a>
     </div>
