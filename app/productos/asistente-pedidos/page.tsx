@@ -5,7 +5,7 @@ import { AsistentePedidosForm } from "@/components/asistente-pedidos-form";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import styles from "@/app/project-detail.module.css";
-import own from "./asistente.module.css";
+import own from "../ficha.module.css";
 
 export const metadata: Metadata = {
   title: "Asistente de pedidos por WhatsApp",
@@ -43,7 +43,7 @@ export default function AsistentePedidosPage() {
   return <>
     <SiteHeader />
     <main id="contenido" className={`${styles.page} ${own.page}`}>
-      <div className={styles.backRow}><Link href="/productos"><ArrowLeft size={18} aria-hidden="true" /> Volver a Proyectos</Link></div>
+      <div className={styles.backRow}><Link href="/productos"><ArrowLeft size={18} aria-hidden="true" /> Volver a Productos</Link></div>
 
       <section className={styles.hero}>
         <div>

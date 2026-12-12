@@ -39,7 +39,7 @@ export default function GoblinTraderCase() {
   return <>
     <SiteHeader />
     <main id="contenido" className={`${styles.page} ${styles.green}`}>
-      <div className={styles.backRow}><Link href="/productos#apps"><ArrowLeft size={18} aria-hidden="true" /> Volver a Proyectos</Link></div>
+      <div className={styles.backRow}><Link href="/proyectos#apps"><ArrowLeft size={18} aria-hidden="true" /> Volver a Proyectos</Link></div>
       <section className={styles.hero}>
         <div>
           <p className={styles.eyebrow}>App · Desarrollo a medida · Comercio</p>

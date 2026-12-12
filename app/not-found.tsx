@@ -22,10 +22,10 @@ export default function NotFound() {
           <h1>Esta página no existe.</h1>
           <p>
             Puede que el enlace haya cambiado o que la dirección no esté completa.
-            Puedes volver al inicio o consultar nuestros productos.
+            Puedes volver al inicio, ver nuestros proyectos o conocer nuestros productos.
           </p>
           <p>
-            <Link href="/productos">Ver productos de Satorus</Link>
+            <Link href="/proyectos">Ver proyectos de Satorus</Link> · <Link href="/productos">Ver productos</Link>
           </p>
         </article>
       </main>

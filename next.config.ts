@@ -14,13 +14,14 @@ const nextConfig: NextConfig = {
   },
   // Páginas de proyecto retiradas por ahora (solo queda GoblinTrader): temporales
   // por si vuelven; sus tarjetas enlazan ya a la web de cada proyecto.
+  // Los proyectos viven en /proyectos; /productos es ahora la página de productos.
   async redirects() {
     return [
       "/productos/pidoteca",
       "/productos/sportapp",
       "/proyectos/angel-mendoza",
       "/proyectos/enrolla2",
-    ].map((source) => ({ source, destination: "/productos", permanent: false }))
+    ].map((source) => ({ source, destination: "/proyectos", permanent: false }))
       .concat(esProduccion ? [] : [
         { source: "/clientes", destination: "/clientes-dev", permanent: false },
         { source: "/clientes/:path*", destination: "/clientes-dev/:path*", permanent: false },

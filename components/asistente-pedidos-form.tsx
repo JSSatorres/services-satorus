@@ -2,7 +2,7 @@
 
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { FormEvent, useRef, useState } from "react";
-import styles from "@/app/productos/asistente-pedidos/asistente.module.css";
+import styles from "@/app/productos/ficha.module.css";
 
 // En el preview y en local todo va al entorno de desarrollo del área de clientes (/clientes-dev); en producción, a /clientes.
 const CLIENTES_BASE = process.env.NEXT_PUBLIC_CLIENTES_BASE || "/clientes";

@@ -14,8 +14,14 @@ const links = [
   { href: "/#como-trabajamos", label: "Cómo trabajamos" },
   { href: "/#que-hacemos", label: "Qué hacemos" },
   { href: "/#preguntas", label: "Preguntas" },
+  { href: "/productos", label: "Productos" },
   { href: "/equipo", label: "Equipo" },
 ]
+
+// Una página cuenta como activa también en sus subpáginas (/productos/asistente-pedidos → Productos).
+function isCurrentPage(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
 
 function getSectionId(href: string) {
   return href.startsWith("/#") ? href.slice(2) : null
@@ -191,7 +197,7 @@ export function SiteHeader() {
           const sectionId = getSectionId(link.href)
           const isActive = sectionId
             ? sectionId === activeSection
-            : pathname === link.href
+            : isCurrentPage(pathname, link.href)
 
           return (
             <Link
@@ -222,7 +228,7 @@ export function SiteHeader() {
 
         <Link
           className="header-secondary-cta"
-          href="/productos"
+          href="/proyectos"
           aria-label="Ver proyectos de Satorus"
         >
           <RollLabel>Ver proyectos</RollLabel>
@@ -266,7 +272,7 @@ export function SiteHeader() {
             const sectionId = getSectionId(link.href)
             const isActive = sectionId
               ? sectionId === activeSection
-              : pathname === link.href
+              : isCurrentPage(pathname, link.href)
 
             return (
               <Link
@@ -293,9 +299,9 @@ export function SiteHeader() {
           </a>
           <Link
             className="mobile-nav-secondary"
-            href="/productos"
-            aria-current={pathname === "/productos" ? "location" : undefined}
-            data-active={pathname === "/productos"}
+            href="/proyectos"
+            aria-current={pathname === "/proyectos" ? "location" : undefined}
+            data-active={pathname === "/proyectos"}
             onClick={() => setOpen(false)}
           >
             Mira algunos de nuestros proyectos

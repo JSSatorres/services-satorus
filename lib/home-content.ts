@@ -48,7 +48,7 @@ export const projectDoors = [
     title: "Del móvil al escritorio, una herramienta que encaja contigo.",
     description:
       "Diseñamos aplicaciones para equipos, clientes y gestión: deporte, restauración, lectura y el siguiente reto de tu negocio.",
-    href: "/productos#apps",
+    href: "/proyectos#apps",
     linkLabel: "Ver las apps",
     image: "/images/apps-showcase.png",
     imageAlt:
@@ -60,7 +60,7 @@ export const projectDoors = [
     title: "Una web que invita a entrar y hace fácil elegirte.",
     description:
       "De la energía de Enrolla2 a la mirada personal de Ángel Mendoza: diseñamos webs que cuentan bien quién eres y por qué elegirte.",
-    href: "/productos#webs",
+    href: "/proyectos#webs",
     linkLabel: "Ver las webs",
     image: "/images/webs-showcase.png",
     imageAlt:
