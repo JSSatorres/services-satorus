@@ -4,8 +4,8 @@ import { ArrowRight, LoaderCircle } from "lucide-react";
 import { FormEvent, useRef, useState } from "react";
 import styles from "@/app/productos/ficha.module.css";
 
-// En el preview y en local todo va al entorno de desarrollo del área de clientes (/clientes-dev); en producción, a /clientes.
-const CLIENTES_BASE = process.env.NEXT_PUBLIC_CLIENTES_BASE || "/clientes";
+// Va al área de clientes de producción (en preview y local no existe: el envío falla sin tocar datos reales).
+const CLIENTES_BASE = "/clientes";
 
 type Estado =
   | { kind: "idle" }
