@@ -3,7 +3,14 @@
 import { ArrowUpRight, Menu, UserRound, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { KeyboardEvent, MouseEvent, useEffect, useRef, useState } from "react"
+import {
+  CSSProperties,
+  KeyboardEvent,
+  MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 import { BrandLogo } from "@/components/brand-logo"
 import { RollLabel } from "@/components/roll-label"
 import { SoundToggle } from "@/components/sound/sound-toggle"
@@ -267,56 +274,74 @@ export function SiteHeader() {
         data-open={open}
         inert={!open ? true : undefined}
       >
-        <nav aria-label="Navegación móvil">
-          {links.map((link) => {
-            const sectionId = getSectionId(link.href)
-            const isActive = sectionId
-              ? sectionId === activeSection
-              : isCurrentPage(pathname, link.href)
+        <nav aria-label="Navegación móvil" className="mobile-nav-inner">
+          <ol className="mobile-nav-list">
+            {links.map((link, index) => {
+              const sectionId = getSectionId(link.href)
+              const isActive = sectionId
+                ? sectionId === activeSection
+                : isCurrentPage(pathname, link.href)
 
-            return (
+              return (
+                <li key={link.href} style={{ "--i": index } as CSSProperties}>
+                  <Link
+                    className="mobile-nav-link"
+                    href={link.href}
+                    aria-current={isActive ? "location" : undefined}
+                    data-active={isActive}
+                    onClick={(event) => {
+                      handleSectionLinkClick(event, link.href)
+                      setOpen(false)
+                    }}
+                  >
+                    <span className="mobile-nav-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="mobile-nav-label">{link.label}</span>
+                    <ArrowUpRight
+                      className="mobile-nav-arrow"
+                      aria-hidden="true"
+                      size={20}
+                      strokeWidth={2.4}
+                    />
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
+
+          <div className="mobile-nav-footer">
+            <a
+              className="mobile-nav-clients"
+              href="/clientes"
+              onClick={() => setOpen(false)}
+            >
+              <UserRound aria-hidden="true" size={17} strokeWidth={2.2} />
+              Área de clientes
+            </a>
+            <div className="mobile-nav-ctas">
               <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive ? "location" : undefined}
-                data-active={isActive}
+                className="mobile-nav-cta mobile-nav-cta--ghost"
+                href="/proyectos"
+                aria-current={pathname === "/proyectos" ? "location" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                Ver proyectos
+                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={2.4} />
+              </Link>
+              <Link
+                className="mobile-nav-cta mobile-nav-cta--primary"
+                href="/#contacto"
                 onClick={(event) => {
-                  handleSectionLinkClick(event, link.href)
+                  handleSectionLinkClick(event, "/#contacto")
                   setOpen(false)
                 }}
               >
-                {link.label}
+                Hablemos
+                <ArrowUpRight aria-hidden="true" size={18} strokeWidth={2.4} />
               </Link>
-            )
-          })}
-          <a
-            className="mobile-nav-clients"
-            href="/clientes"
-            onClick={() => setOpen(false)}
-          >
-            <UserRound aria-hidden="true" size={18} strokeWidth={2.2} />
-            Área de clientes
-          </a>
-          <Link
-            className="mobile-nav-secondary"
-            href="/proyectos"
-            aria-current={pathname === "/proyectos" ? "location" : undefined}
-            data-active={pathname === "/proyectos"}
-            onClick={() => setOpen(false)}
-          >
-            Mira algunos de nuestros proyectos
-            <ArrowUpRight aria-hidden="true" size={21} />
-          </Link>
-          <Link
-            href="/#contacto"
-            onClick={(event) => {
-              handleSectionLinkClick(event, "/#contacto")
-              setOpen(false)
-            }}
-          >
-            Hablemos de tu negocio
-            <ArrowUpRight aria-hidden="true" size={21} />
-          </Link>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
