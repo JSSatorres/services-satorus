@@ -338,7 +338,10 @@ export function ProjectShowcase({ id, eyebrow, title, lead, items }: ProjectShow
           gsap.set(clips, { clipPath: clipRest });
           // El marco apilado lleva su propio fondo a juego, porque se sale del
           // margen de página para tapar el texto que pasa por detrás.
-          const tinted = [section, visuals];
+          // Las capas también viajan con ese color: si cada una conservara el de
+          // su proyecto, la que se destapa en el relevo asomaría como una franja
+          // de otro color mientras el fondo todavía no ha llegado al suyo.
+          const tinted = [section, visuals, ...clips];
           gsap.set(tinted, { backgroundColor: stageColors[0] });
 
           // Donde descansa el texto: en lateral es el centro de la ventana; en
