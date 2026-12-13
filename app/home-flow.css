@@ -33,6 +33,43 @@
 
   .site-header[data-scrolled="true"] .wordmark {
     padding-left: 0.6rem;
+    font-size: clamp(1.45rem, 1.7vw, 1.75rem);
+  }
+
+  /* En cápsula todo va un punto más pequeño y las columnas dejan de ser
+     simétricas: con `1fr auto 1fr` el lado de los botones obligaba al otro a
+     medir lo mismo y «Contacto» se salía por la derecha. */
+  .site-header[data-scrolled="true"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(0.6rem, 1.4vw, 1.5rem);
+  }
+
+  .site-header[data-scrolled="true"] .desktop-nav {
+    justify-content: center;
+    gap: clamp(0.8rem, 1.7vw, 2.1rem);
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .site-header[data-scrolled="true"] .header-actions {
+    gap: 0.25rem;
+  }
+
+  .site-header[data-scrolled="true"] :is(.header-cta, .header-secondary-cta) {
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0.25rem 0.25rem 0.25rem 0.8rem;
+    font-size: 0.86rem;
+  }
+
+  .site-header[data-scrolled="true"] .header-cta-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .site-header[data-scrolled="true"] :is(.sound-toggle, .header-clients) {
+    width: 36px;
+    height: 36px;
   }
 }
 
