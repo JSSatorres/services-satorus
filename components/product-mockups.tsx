@@ -36,3 +36,23 @@ export function WebChatMock({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
+
+const tareas = [
+  { origen: "WhatsApp · 22:14", texto: "«¿Tenéis hueco el jueves por la tarde?»", hecho: "Cita propuesta" },
+  { origen: "Tu web · 08:02", texto: "Consulta sobre un presupuesto", hecho: "Datos en tu correo" },
+  { origen: "Pedidos · 13:30", texto: "14 clientes, 3 proveedores", hecho: "PDF listo" },
+];
+
+export function AutomationMock() {
+  return (
+    <div className={`${styles.widget} ${styles.tasks}`} role="img" aria-label="Ejemplo ilustrativo: tres tareas del día resueltas solas (una cita propuesta por WhatsApp, una consulta de la web enviada por correo y el resumen de pedidos en PDF)">
+      <p className={styles.widgetTop}><span className={styles.widgetMark} aria-hidden="true">S</span><span>Tu negocio, hoy<small>ejemplo ilustrativo</small></span></p>
+      <div className={styles.thread}>
+        {tareas.map((tarea) => (
+          <p className={styles.task} key={tarea.origen}><small>{tarea.origen}</small><span>{tarea.texto}</span><b>{tarea.hecho}</b></p>
+        ))}
+      </div>
+      <p className={styles.summary}><b>Lo dudoso, para ti</b><span>Lo que no tiene claro lo marca para que lo revises</span></p>
+    </div>
+  );
+}
