@@ -67,3 +67,26 @@
 @media (prefers-reduced-motion: reduce) {
   .phone, .widget { transform: none; }
 }
+
+/* Conversación que se escribe sola: dentro de un `PlayOnView` (data-play), los mensajes van llegando uno a uno. */
+[data-play] .thread > p,
+[data-play] .slots > span,
+[data-play] .summary { opacity: 0; }
+[data-play="true"] .thread > p,
+[data-play="true"] .slots > span,
+[data-play="true"] .summary { animation: msg-in .5s cubic-bezier(.34, 1.4, .64, 1) both; }
+[data-play] .them { transform-origin: left bottom; }
+[data-play] .me { transform-origin: right bottom; }
+[data-play="true"] .thread > p:nth-child(1) { animation-delay: .25s; }
+[data-play="true"] .thread > p:nth-child(2) { animation-delay: 1.15s; }
+[data-play="true"] .thread > p:nth-child(3) { animation-delay: 2.05s; }
+[data-play="true"] .slots > span:nth-child(1) { animation-delay: 2.1s; }
+[data-play="true"] .slots > span:nth-child(2) { animation-delay: 2.3s; }
+[data-play="true"] .summary { animation-name: summary-in; animation-delay: 3s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(.7rem) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes summary-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  [data-play] .thread > p,
+  [data-play] .slots > span,
+  [data-play] .summary { opacity: 1; animation: none; }
+}
