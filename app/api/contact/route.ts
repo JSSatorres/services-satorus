@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import { contactRecipients } from "@/lib/email-recipients";
 import { jsonResponse, readJsonRequest } from "@/lib/api-request";
+import { enviarAlPanel } from "@/lib/panel";
 
 export const runtime = "nodejs";
 
@@ -11,6 +12,7 @@ type ContactPayload = {
   message?: unknown;
   consent?: unknown;
   website?: unknown;
+  page?: unknown;
 };
 
 function clean(value: unknown, maxLength: number) {
@@ -69,19 +71,40 @@ export async function POST(request: Request) {
     );
   }
 
+  const page = cleanLine(payload.page, 300);
+  const correoEnviado = await sendEmail({ name, company, email, message });
+  // También se guarda en el panel (satorus.es/admin, pestaña «Mensajes»): si el correo falla, no se pierde.
+  const guardado = await enviarAlPanel("/web/mensaje", {
+    canal: "formulario",
+    nombre: name,
+    empresa: company,
+    email,
+    texto: message,
+    pagina: page,
+    correoEnviado,
+  });
+
+  if (correoEnviado || guardado) {
+    return jsonResponse({
+      message:
+        "Hemos recibido tu consulta. Te contactaremos en el correo que nos has indicado.",
+    });
+  }
+
+  return jsonResponse(
+    {
+      message:
+        "El mensaje no ha salido. Escríbenos directamente a info@satorus.es.",
+    },
+    502,
+  );
+}
+
+/** Aviso por correo a info@satorus.es. Devuelve si salió. */
+async function sendEmail({ name, company, email, message }: { name: string; company: string; email: string; message: string }) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = contactRecipients();
-
-  if (!apiKey || !from) {
-    return jsonResponse(
-      {
-        message:
-          "El formulario aún no está conectado. Escríbenos directamente a info@satorus.es.",
-      },
-      503,
-    );
-  }
+  if (!apiKey || !from) return false;
 
   const resend = new Resend(apiKey);
   const subjectCompany = company ? ` — ${company}` : "";
@@ -97,24 +120,13 @@ export async function POST(request: Request) {
   try {
     const { error } = await resend.emails.send({
       from,
-      to,
+      to: contactRecipients(),
       replyTo: email,
       subject: `Nueva consulta desde satorus.es${subjectCompany}`,
       text,
     });
-
-    if (!error) {
-      return jsonResponse({
-        message:
-          "Hemos recibido tu consulta. Te contactaremos en el correo que nos has indicado.",
-      });
-    }
-
-    console.error(
-      "No se ha podido enviar el formulario de contacto",
-      error.name,
-      error.message,
-    );
+    if (!error) return true;
+    console.error("No se ha podido enviar el formulario de contacto", error.name, error.message);
   } catch (error) {
     console.error(
       "No se ha podido conectar con el servicio de correo",
@@ -122,12 +134,5 @@ export async function POST(request: Request) {
       error instanceof Error ? error.message : "",
     );
   }
-
-  return jsonResponse(
-    {
-      message:
-        "El mensaje no ha salido. Escríbenos directamente a info@satorus.es.",
-    },
-    502,
-  );
+  return false;
 }
