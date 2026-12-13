@@ -1210,20 +1210,35 @@
     transition: none;
   }
 
+  /* Sin 3D en móvil: con `preserve-3d` el recorte redondeado no se aplicaba
+     y las esquinas de la captura asomaban por fuera del marco. */
+  .laptopFloat,
+  .laptop,
+  .laptopLid {
+    transform-style: flat;
+  }
+
+  /* La ventana es una pegatina: borde de grafito, esquinas bien recortadas y
+     un canto macizo debajo (como los botones de la cabecera) en vez de una
+     sombra difusa, que se cortaba en rectángulo contra el recorte del relevo. */
   .laptopLid {
     aspect-ratio: auto;
-    height: 100%;
+    height: calc(100% - 0.4rem);
     padding: 0;
     overflow: hidden;
-    background: #fffefa;
+    background: var(--bench-graphite, #171b18);
     border: 1.5px solid var(--bench-graphite, #171b18);
-    border-radius: 0.95rem;
-    box-shadow: 0 0.9rem 1.8rem rgba(23, 27, 24, 0.16);
+    border-radius: 1.15rem;
+    box-shadow: 0 0.4rem 0 var(--bench-graphite, #171b18);
     transform: none;
+    isolation: isolate;
   }
 
   .laptopScreen {
-    border-radius: 0;
+    overflow: hidden;
+    border-radius: calc(1.15rem - 1.5px);
+    /* Recorte a prueba de capas aceleradas (la página se mueve con transform). */
+    clip-path: inset(0 round calc(1.15rem - 1.5px));
   }
 
   .laptopCamera,
@@ -1234,8 +1249,15 @@
     display: none;
   }
 
+  /* La barra toma un punto del color del proyecto. */
   .browserBar {
     font-size: 0.72rem;
+    background: color-mix(in srgb, var(--accent, #e56748) 16%, #f4f3ec);
+    border-bottom-color: var(--bench-graphite, #171b18);
+  }
+
+  .browserDots i:not(:first-child) {
+    background: color-mix(in srgb, var(--bench-graphite, #171b18) 22%, transparent);
   }
 
   .pageExtra {
