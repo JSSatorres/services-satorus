@@ -58,6 +58,7 @@ export function ContactForm() {
           message: formData.get("message"),
           consent: formData.get("consent") === "on",
           website: formData.get("website"),
+          page: window.location.pathname,
         }),
       });
 

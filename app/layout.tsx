@@ -15,6 +15,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { CompanyChat } from "@/components/company-chat";
 import { AnalyticsEvents } from "@/components/analytics-events";
+import { PageViewTracker } from "@/components/page-view-tracker";
 import { SoundEffects } from "@/components/sound/sound-effects";
 import { absoluteUrl, siteUrl } from "@/lib/site";
 import { jsonLdScript, organizationJsonLd } from "@/lib/structured-data";
@@ -110,6 +111,7 @@ export default function RootLayout({
         <CompanyChat />
         <Analytics />
         <AnalyticsEvents />
+        <PageViewTracker />
       </body>
     </html>
   );
