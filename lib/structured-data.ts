@@ -61,6 +61,85 @@ export const homeFaqJsonLd = {
   })),
 };
 
+type OfferJsonLdInput = {
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  faqs: { q: string; a: string }[];
+};
+
+function faqEntities(faqs: { q: string; a: string }[]) {
+  return faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  }));
+}
+
+function breadcrumb(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/** Página de un producto o servicio: el servicio, su miga de pan y sus preguntas. */
+export function offerJsonLd(offer: OfferJsonLdInput) {
+  const url = absoluteUrl(offer.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: offer.name,
+        serviceType: offer.serviceType,
+        description: offer.description,
+        url,
+        provider: { "@id": organizationId },
+        areaServed: { "@type": "Country", name: "España" },
+        availableLanguage: "es",
+      },
+      breadcrumb([
+        { name: "Inicio", path: "/" },
+        { name: "Productos y servicios", path: "/productos" },
+        { name: offer.name, path: offer.path },
+      ]),
+      { "@type": "FAQPage", mainEntity: faqEntities(offer.faqs) },
+    ],
+  };
+}
+
+/** Índice de productos y servicios: la lista, su miga de pan y sus preguntas. */
+export function catalogJsonLd(items: { name: string; path: string }[], faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "Productos y servicios de Satorus",
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          url: absoluteUrl(item.path),
+        })),
+      },
+      breadcrumb([
+        { name: "Inicio", path: "/" },
+        { name: "Productos y servicios", path: "/productos" },
+      ]),
+      { "@type": "FAQPage", mainEntity: faqEntities(faqs) },
+    ],
+  };
+}
+
 /** Serializa para un <script type="application/ld+json"> sin permitir cerrar la etiqueta. */
 export function jsonLdScript(data: object) {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };

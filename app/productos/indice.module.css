@@ -381,6 +381,141 @@ button.goQuiet { border: 0; padding: 0 0 .2em; font: inherit; font-weight: 720; 
 }
 .orange .stageNote { color: var(--bench-graphite); }
 
+/* Cabecera de cada tramo: titular a la izquierda, explicación a la derecha. */
+.sectionHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1.2rem, 5vw, 5rem);
+  align-items: end;
+}
+.sectionHead h2,
+.faq h2 {
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(2.6rem, 4.4vw, 4.8rem);
+  font-variation-settings: "wdth" 74, "wght" 790;
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.sectionHead > p { max-width: 34rem; margin: 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.5; }
+.services,
+.process,
+.work { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding: clamp(3.5rem, 7vw, 7rem) var(--page-pad); }
+
+/* Servicios: tres tarjetas grandes, cada una con su campo de color y una pieza real. */
+.serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); }
+.serviceGrid > div { display: flex; }
+.service {
+  --tone: var(--action-orange);
+  --tone-ink: var(--action-orange-dark);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: white;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(23, 27, 24, .1);
+  transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+.service[data-tone="green"] { --tone: #2f9a55; --tone-ink: #1f7a40; }
+.service[data-tone="blue"] { --tone: var(--tool-blue); --tone-ink: var(--tool-blue); }
+.service:hover { transform: translateY(-6px); box-shadow: 0 .45rem 0 var(--bench-graphite), 0 0 0 1.5px var(--bench-graphite); }
+.serviceMedia { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--tone); }
+.serviceMedia img { object-fit: cover; object-position: top left; transition: scale 800ms var(--ease-out); }
+.service:hover .serviceMedia img { scale: 1.06; }
+.serviceMock { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.2rem; scale: .66; transition: scale 800ms var(--ease-out); }
+.service:hover .serviceMock { scale: .7; }
+.serviceBody { display: flex; flex: 1; flex-direction: column; padding: clamp(1.3rem, 2.2vw, 2rem); }
+.serviceHand { margin: 0 0 .4rem; color: var(--tone-ink); font-family: var(--hand); font-size: 1.5rem; font-weight: 600; line-height: 1; }
+.service h3 {
+  margin: 0;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+  font-variation-settings: "wdth" 76, "wght" 780;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+.serviceBody > p:not(.serviceHand) { margin: .9rem 0 1.1rem; line-height: 1.5; }
+.service ul { margin: 0 0 1.6rem; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.service li { position: relative; padding: .6rem 0 .6rem 1.5rem; border-bottom: 1px solid var(--line); font-weight: 650; font-size: .96rem; }
+.service li::before { content: ""; position: absolute; left: .1rem; top: 1rem; width: .65rem; height: .65rem; border-radius: 50%; background: var(--tone); }
+.serviceCta { display: inline-flex; align-items: center; gap: .7rem; margin-top: auto; font-weight: 760; }
+.service:hover .badge { transform: translateX(4px); }
+
+/* Cómo trabajamos: las cuatro fotos de la home, numeradas. */
+.processGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); margin: 0; padding: 0; list-style: none; }
+.processMedia { position: relative; aspect-ratio: 4 / 3; margin-bottom: 1rem; overflow: hidden; border-radius: 1.6rem; }
+.processMedia img { object-fit: cover; transition: scale 800ms var(--ease-out); }
+.processGrid li:hover .processMedia img { scale: 1.06; }
+.processMedia span {
+  position: absolute;
+  top: .8rem;
+  left: .8rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--label-lime);
+  font: 800 1.1rem/1 var(--font-display-family);
+  box-shadow: 0 .25rem 0 var(--bench-graphite);
+}
+.processNote { margin: 0 0 .2rem; color: var(--action-orange-dark); font-family: var(--hand); font-size: 1.5rem; font-weight: 600; line-height: 1; }
+.processGrid h3 { margin: 0; font-family: var(--font-display-family); font-size: clamp(1.35rem, 1.8vw, 1.7rem); font-variation-settings: "wdth" 84, "wght" 720; line-height: 1.02; letter-spacing: -.02em; }
+.processGrid li > p:last-child { margin: .55rem 0 0; line-height: 1.5; }
+
+/* Proyectos reales */
+.work { background: var(--paper-muted); border-radius: 2.4rem; margin-inline: clamp(.5rem, 1.5vw, 1.5rem); }
+.workGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); margin: 0; padding: 0; list-style: none; }
+.workCard { display: block; color: inherit; text-decoration: none; }
+.workMedia { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 1.4rem; background: white; box-shadow: 0 0 0 1px rgba(23, 27, 24, .1); transition: box-shadow 320ms var(--ease-out), transform 320ms var(--ease-out); }
+.workMedia img { object-fit: cover; object-position: top; transition: scale 800ms var(--ease-out); }
+.workCard:hover .workMedia { transform: translateY(-4px); box-shadow: 0 .4rem 0 var(--bench-graphite), 0 0 0 1.5px var(--bench-graphite); }
+.workCard:hover .workMedia img { scale: 1.05; }
+.workCard p { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .7rem; margin: .8rem .2rem 0; }
+.workCard b { font-family: var(--font-display-family); font-size: 1.3rem; font-variation-settings: "wdth" 84, "wght" 740; letter-spacing: -.02em; }
+.workCard span { color: var(--graphite-soft); font-size: .92rem; }
+.workMore { display: flex; justify-content: center; }
+
+/* Preguntas */
+.faq { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; padding: clamp(3.5rem, 7vw, 7rem) var(--page-pad); }
+.faqList { border-top: 1.5px solid var(--bench-graphite); }
+.faqList details { border-bottom: 1px solid var(--line); }
+.faqList summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display-family);
+  font-size: clamp(1.12rem, 1.5vw, 1.4rem);
+  font-variation-settings: "wdth" 86, "wght" 700;
+  line-height: 1.15;
+  transition: color 200ms ease, padding-left 260ms var(--ease-out);
+}
+.faqList summary::-webkit-details-marker { display: none; }
+.faqList summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--bench-graphite);
+  color: var(--label-lime);
+  font: 700 1.3rem/1 var(--font-body-family);
+  transition: rotate 320ms var(--ease-out), background-color 200ms ease;
+}
+.faqList summary:hover { padding-left: .4rem; color: var(--action-orange-dark); }
+.faqList details[open] summary::after { rotate: 45deg; background: var(--action-orange); color: white; }
+.faqList details p { max-width: 44rem; margin: 0 0 1.3rem; font-size: 1.05rem; line-height: 1.55; }
+
 /* Cierre: lo que no está en la lista, a medida. Banda oscura redondeada, como «Ver todos los proyectos». */
 .closing {
   position: relative;
@@ -415,7 +550,15 @@ button.goQuiet { border: 0; padding: 0 0 .2em; font: inherit; font-weight: 720; 
 .closing .primary .badge { background: var(--bench-graphite); color: var(--label-lime); }
 .closing .quiet:hover { color: var(--label-lime); }
 
+@media (max-width: 1000px) {
+  .processGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
+  .sectionHead, .faq { grid-template-columns: 1fr; }
+  .serviceGrid { grid-template-columns: 1fr; }
+  .serviceMock, .service:hover .serviceMock { scale: .6; }
+  .work { border-radius: 1.8rem; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 3rem; padding-bottom: 5.5rem; gap: 4.5rem; }
   .route { display: none; }
   .ledgerWrap { width: min(100%, 30rem); }
@@ -428,6 +571,8 @@ button.goQuiet { border: 0; padding: 0 0 .2em; font: inherit; font-weight: 720; 
   .closingRoute { display: none; }
 }
 @media (max-width: 500px) {
+  .processGrid, .workGrid { grid-template-columns: 1fr; }
+  .sectionHead h2, .faq h2 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
   .hero h1 { font-size: clamp(3.2rem, 15vw, 4.2rem); }
   .ledger { rotate: 1deg; border-radius: 1.4rem; }
   .chipBlue { display: none; }

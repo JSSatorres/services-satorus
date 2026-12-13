@@ -7,6 +7,14 @@ import { companyPhone, companyWhatsappHref } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
+      <nav className="footer-services" aria-label="Productos y servicios">
+        <Link href="/paginas-web">Páginas web</Link>
+        <Link href="/software-a-medida">Software a medida y ERP</Link>
+        <Link href="/automatizacion-ia">Automatización con IA</Link>
+        <Link href="/productos/chat-web">Chat para tu web</Link>
+        <Link href="/productos">Todos los productos y servicios</Link>
+        <Link href="/proyectos">Proyectos</Link>
+      </nav>
       <div>
         <Link
           className="wordmark footer-wordmark"
