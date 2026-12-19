@@ -28,6 +28,15 @@ const data: OfferData = {
   lead:
     "Un asistente que pregunta a tus clientes por WhatsApp, entiende lo que te piden y te deja el pedido de cada proveedor hecho. Tú solo lo revisas.",
   primaryCta: { label: "Lo quiero", href: "#hablamos" },
+  spot: {
+    hand: "en medio minuto",
+    title: "La mañana de Carmen, con y sin asistente.",
+    text: "Un ejemplo ilustrado: una carnicería que recibe por WhatsApp los pedidos de sus bares. Dale al play; tiene voz y música.",
+    src: "/videos/anuncio-pedidos.mp4",
+    poster: "/videos/anuncio-pedidos-poster.webp",
+    label: "Anuncio animado: a una carnicera se le amontonan los pedidos de WhatsApp mientras crece la cola; el asistente escribe a cada cliente, entiende mensajes y audios y a la una deja un PDF por proveedor.",
+    length: "34 s",
+  },
   problem: {
     title: "Media mañana contestando mensajes.",
     before:

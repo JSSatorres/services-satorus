@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { MeshBackdrop, Reveal, StageReveal } from "@/components/productos/productos-motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SpotVideo } from "@/components/productos/spot-video";
 import { companyWhatsappHref } from "@/lib/site";
 import { jsonLdScript, offerJsonLd } from "@/lib/structured-data";
 import styles from "./offer-page.module.css";
@@ -41,6 +42,8 @@ export type OfferData = {
   promise: string;
   lead: string;
   primaryCta?: { label: string; href: string };
+  /** Anuncio animado con sonido: un ejemplo ilustrado del antes y el después. */
+  spot?: { hand: string; title: string; text: string; src: string; poster: string; label: string; length: string };
   problem: { title: string; before: string; after: string; afterLabel: string };
   features: { hand: string; title: string; lead: string; items: { title: string; body: string }[] };
   cases?: { hand: string; title: string; lead: string; items: OfferCase[] };
@@ -166,6 +169,19 @@ export function OfferPage({
             <div className={styles.stageInner}>{stage}</div>
           </div>
         </section>
+
+        {data.spot && (
+          <section className={`${styles.section} ${styles.spot}`} aria-labelledby={`${id}-anuncio`}>
+            <Reveal>
+              <p className={styles.hand}>{data.spot.hand}</p>
+              <h2 id={`${id}-anuncio`}>{data.spot.title}</h2>
+              <p className={styles.spotText}>{data.spot.text}</p>
+            </Reveal>
+            <Reveal from="right" className={styles.spotStage}>
+              <SpotVideo src={data.spot.src} poster={data.spot.poster} label={data.spot.label} length={data.spot.length} />
+            </Reveal>
+          </section>
+        )}
 
         <section className={`${styles.section} ${styles.problem}`} aria-labelledby={`${id}-problema`}>
           <Reveal>
