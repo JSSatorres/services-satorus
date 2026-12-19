@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, MoveUpRight } from "lucide-react";
+import { ExplainerVideo } from "@/components/productos/explainer-video";
 import { Drift, MeshBackdrop, PlayOnView, Reveal, ScrubWords, StageReveal } from "@/components/productos/productos-motion";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { AutomationMock, PedidosPhoneMock, WebChatMock } from "@/components/product-mockups";
@@ -135,23 +136,12 @@ export default function ProductosPage() {
             </div>
           </div>
 
-          <div className={styles.ledgerWrap}>
-            <span className={`${styles.chip} ${styles.chipBlue}`} aria-hidden="true">Ya funciona</span>
-            <span className={`${styles.chip} ${styles.chipOrange}`} aria-hidden="true">Cuota mensual</span>
-            <div className={styles.ledger} aria-label="Diferencia entre un proyecto y un producto">
-              <p className={styles.ledgerNote}>¿Proyecto o producto?</p>
-              <table>
-                <thead>
-                  <tr><th scope="col"><span className="sr-only">Tema</span></th><th scope="col">Proyecto</th><th scope="col">Producto</th></tr>
-                </thead>
-                <tbody>
-                  {comparacion.map((fila) => (
-                    <tr key={fila.tema}><th scope="row">{fila.tema}</th><td>{fila.proyecto}</td><td>{fila.producto}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <ExplainerVideo
+            className={styles.film}
+            frameClassName={styles.filmFrame}
+            noteClassName={styles.filmNote}
+            toggleClassName={styles.filmToggle}
+          />
         </section>
 
         <div className={styles.tape} aria-hidden="true">
@@ -306,6 +296,21 @@ export default function ProductosPage() {
           <Reveal>
             <p className={styles.hand}>preguntas</p>
             <h2 id="preguntas-indice-title">Antes de escribirnos.</h2>
+            <div className={`${styles.ledgerWrap} ${styles.ledgerAside}`}>
+              <div className={styles.ledger} aria-label="Diferencia entre un proyecto y un producto">
+                <p className={styles.ledgerNote}>¿Proyecto o producto?</p>
+                <table>
+                  <thead>
+                    <tr><th scope="col"><span className="sr-only">Tema</span></th><th scope="col">Proyecto</th><th scope="col">Producto</th></tr>
+                  </thead>
+                  <tbody>
+                    {comparacion.map((fila) => (
+                      <tr key={fila.tema}><th scope="row">{fila.tema}</th><td>{fila.proyecto}</td><td>{fila.producto}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </Reveal>
           <Reveal className={styles.faqList} from="right">
             {preguntas.map((pregunta) => (
