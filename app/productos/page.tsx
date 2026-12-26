@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, MoveUpRight } from "lucide-react";
-import { ExplainerVideo } from "@/components/productos/explainer-video";
 import { Drift, MeshBackdrop, PlayOnView, Reveal, ScrubWords, StageReveal } from "@/components/productos/productos-motion";
 import { OpenChatButton } from "@/components/open-chat-button";
 import { AutomationMock, PedidosPhoneMock, WebChatMock } from "@/components/product-mockups";
+import { SpotVideo } from "@/components/productos/spot-video";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { serviceSteps } from "@/lib/offerings";
@@ -23,12 +23,6 @@ export const metadata: Metadata = {
   openGraph: { title: "Productos y servicios de Satorus", description, url: "/productos" },
   twitter: { title: "Productos y servicios de Satorus", description },
 };
-
-const comparacion = [
-  { tema: "Se parte de", proyecto: "Una hoja en blanco", producto: "Algo que ya funciona" },
-  { tema: "Resuelve", proyecto: "Un problema solo tuyo", producto: "Uno que tienen muchos negocios" },
-  { tema: "Se paga", proyecto: "Presupuesto a medida", producto: "Alta y cuota mensual" },
-];
 
 const cinta = ["Páginas web", "Software a medida", "Automatización con IA", "Chat para tu web", "Pedidos por WhatsApp"];
 
@@ -136,12 +130,16 @@ export default function ProductosPage() {
             </div>
           </div>
 
-          <ExplainerVideo
-            className={styles.film}
-            frameClassName={styles.filmFrame}
-            noteClassName={styles.filmNote}
-            toggleClassName={styles.filmToggle}
-          />
+          <div className={styles.film}>
+            <p className={styles.filmNote} aria-hidden="true">todo, en poco más de un minuto</p>
+            <SpotVideo
+              src="/videos/anuncio-productos.mp4"
+              poster="/videos/anuncio-productos-poster.webp"
+              label="Vídeo animado: un ayudante recorre una calle de negocios y explica los productos de Satorus (asistente de pedidos y chat para la web), los servicios a medida (páginas web, programas de gestión y automatización con IA) y cómo trabajamos."
+              length="1 min 18 s"
+              cta="Ver el vídeo"
+            />
+          </div>
         </section>
 
         <div className={styles.tape} aria-hidden="true">
@@ -296,21 +294,6 @@ export default function ProductosPage() {
           <Reveal>
             <p className={styles.hand}>preguntas</p>
             <h2 id="preguntas-indice-title">Antes de escribirnos.</h2>
-            <div className={`${styles.ledgerWrap} ${styles.ledgerAside}`}>
-              <div className={styles.ledger} aria-label="Diferencia entre un proyecto y un producto">
-                <p className={styles.ledgerNote}>¿Proyecto o producto?</p>
-                <table>
-                  <thead>
-                    <tr><th scope="col"><span className="sr-only">Tema</span></th><th scope="col">Proyecto</th><th scope="col">Producto</th></tr>
-                  </thead>
-                  <tbody>
-                    {comparacion.map((fila) => (
-                      <tr key={fila.tema}><th scope="row">{fila.tema}</th><td>{fila.proyecto}</td><td>{fila.producto}</td></tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
           </Reveal>
           <Reveal className={styles.faqList} from="right">
             {preguntas.map((pregunta) => (

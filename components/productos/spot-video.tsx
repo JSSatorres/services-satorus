@@ -11,15 +11,17 @@ type Props = {
   label: string;
   /** Duración ya escrita, por ejemplo «34 s». */
   length: string;
+  /** Texto del botón de reproducir. */
+  cta?: string;
 };
 
 /**
- * Anuncio animado de un producto, con voz y música. Como tiene sonido no arranca
+ * Vídeo animado de los productos, con voz y música. Como tiene sonido no arranca
  * solo: se queda en su fotograma de portada hasta que alguien pulsa reproducir, y
  * entonces aparecen los controles del navegador (pausa, volumen, pantalla completa).
  * La locución va también subtitulada dentro del propio vídeo.
  */
-export function SpotVideo({ src, poster, label, length }: Props) {
+export function SpotVideo({ src, poster, label, length, cta = "Ver el anuncio" }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -50,7 +52,7 @@ export function SpotVideo({ src, poster, label, length }: Props) {
       {!started && (
         <button type="button" className={styles.play} onClick={start}>
           <span className={styles.icon}><Play aria-hidden="true" size={30} fill="currentColor" /></span>
-          <span className={styles.text}>Ver el anuncio <small>{length} · con sonido</small></span>
+          <span className={styles.text}>{cta} <small>{length} · con sonido</small></span>
         </button>
       )}
     </div>
