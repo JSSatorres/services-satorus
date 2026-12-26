@@ -51,6 +51,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // En el área de clientes se graban notas de voz (el alta y el asistente de la app de pedidos). Esta regla va después para que mande.
+        source: "/clientes/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self)" }],
+      },
     ];
   },
 };
