@@ -29,6 +29,15 @@ const data: OfferData = {
   promise: "Tu web, contestando por ti.",
   lead:
     "Un chat para tu página web que responde a tus visitas con tu información y, cuando alguien quiere hablar contigo, le reserva la llamada en tu calendario. Tú llegas a la conversación con todo preparado.",
+  spot: {
+    hand: "en medio minuto",
+    title: "Las diez de la noche en la web de una clínica.",
+    text: "Un ejemplo ilustrado: alguien pregunta fuera de horario. Primero sin chat y después con él. Dale al play; tiene voz y música.",
+    src: "/videos/anuncio-chat.mp4",
+    poster: "/videos/anuncio-chat-poster.webp",
+    label: "Anuncio animado: de noche, una persona pregunta en la web de una clínica cerrada y nadie contesta; con el chat recibe respuesta al momento y sale con una llamada reservada en el calendario.",
+    length: "35 s",
+  },
   problem: {
     title: "Visitas que se van sin preguntar.",
     before:
